@@ -79,7 +79,8 @@ def build_aircon(write_page, sub_hero, service_node, specialty_area_block, relat
                 return "お見積もり"
             return f'{tin}円〜<br><small>(税抜 {tex}円)</small>' if tex else f'{tin}円〜'
         sum_rows.append((f'<a href="#type-{t["key"]}">{t["name"]}</a>',
-                         yen2(t["tax_in"], t["tax_ex"]), yen2(t["clean_in"], t["clean_ex"])))
+                         yen2(t["tax_in"], t["tax_ex"]),
+                         "—" if t["key"] == "ceiling" else yen2(t["clean_in"], t["clean_ex"])))
     cta_btn = f'      <div class="menu-cta"><a class="btn" href="@@/contact/">{CTA_LABEL}</a></div>'
 
     # 1. 機種別料金

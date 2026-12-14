@@ -123,7 +123,7 @@ AIRCON_TYPES = [
      "desc": "天井に埋め込まず、天井から吊り下げて設置するタイプ。天井裏に本体を収められない建物や、テナントの区画などで見られます。",
      "tax_in": "39,600", "tax_ex": "36,000", "clean_in": None, "clean_ex": None,
      "work": "カバー・フィルター・ドレンパン等を取り外し、熱交換器と送風ファンを高圧洗浄します。",
-     "note": "お掃除機能付き・自動昇降パネル付きなどの機種は別料金になります。",
+     "note": "",
      "img": "aircon-type-ceiling-suspended", "alt": "天井吊り型の業務用エアコン"},
     {"key": "other", "name": "その他のタイプ", "alias": "その他",
      "desc": "業務用の壁掛け型・床置き型、ビルトイン型・ダクト型など、上記以外の機種もご相談ください。",
@@ -135,6 +135,6 @@ AIRCON_TYPES = [
 
 # トップ・料金ページで使う PRICES["aircon"] は、金額の決まっている機種だけを AIRCON_TYPES から作る
 PRICES["aircon"] = [
-    (t["name"], f'{t["tax_in"]}円/台', f'お掃除機能付き {t["clean_in"]}円/台' if t["clean_in"] else "お掃除機能付きはお見積もり")
+    (t["name"], f'{t["tax_in"]}円/台', f'お掃除機能付き {t["clean_in"]}円/台' if t["clean_in"] else "")
     for t in AIRCON_TYPES if t["tax_in"]
 ]

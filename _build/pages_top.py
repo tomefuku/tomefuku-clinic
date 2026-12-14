@@ -242,7 +242,7 @@ def sd(id_, title, price, intro, lists, link, extra=""):
 
 
 def service_details():
-    ac = "".join(f"<li>{n}:{p} <span style=\"color:var(--ink-soft);\">({s})</span></li>" for n, p, s in PRICES["aircon"])
+    ac = "".join(f"<li>{n}:{p}" + (f" <span style=\"color:var(--ink-soft);\">({s})</span>" if s else "") + "</li>" for n, p, s in PRICES["aircon"])
     items = [
         sd("sd-aircon", "業務用エアコン洗浄", f"{PRICES['aircon_from']}円(税込)〜/台",
            "天井埋込型・天吊り型の業務用エアコンを分解し、高圧洗浄します。診療時間外・夜間の作業に対応し、複数院の一括対応も可能です。",

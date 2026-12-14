@@ -121,7 +121,7 @@ AIRCON_TYPES = [
      "img": "aircon-type-cassette-1way", "alt": "天井カセット型1方向の業務用エアコン"},
     {"key": "ceiling", "name": "天井吊り型", "alias": "天吊り型",
      "desc": "天井に埋め込まず、天井から吊り下げて設置するタイプ。天井裏に本体を収められない建物や、テナントの区画などで見られます。",
-     "tax_in": "39,000", "tax_ex": "35,455", "clean_in": None, "clean_ex": None,
+     "tax_in": "39,600", "tax_ex": "36,000", "clean_in": None, "clean_ex": None,
      "work": "カバー・フィルター・ドレンパン等を取り外し、熱交換器と送風ファンを高圧洗浄します。",
      "note": "お掃除機能付き・自動昇降パネル付きなどの機種は別料金になります。",
      "img": "aircon-type-ceiling-suspended", "alt": "天井吊り型の業務用エアコン"},

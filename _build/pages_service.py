@@ -193,51 +193,8 @@ def teiki(write_page, sub_hero, service_node):
 
 
 def aircon(write_page, sub_hero, service_node):
-    path = "aircon/"
-    faqs = [
-        ("診療時間中に作業することはありますか？", "原則として、休診日・診療終了後・夜間に作業します。関東で多院展開する美容クリニック様でも、夜間に作業しています。"),
-        ("何台からお願いできますか？", "1台からお受けしています。2台目以降は1台あたりの料金を抑えてご案内しています。"),
-        ("エアコンの機種が分からないのですが。", "天井埋込型(4方向)・天吊り型など、主な業務用エアコンに対応しています。設置されているエアコンの写真をお送りいただければ確認します。"),
-    ]
-    rows = [(n, p, s) for n, p, s in PRICES["aircon"]]
-    opts = [(n, p, s) for n, p, s in PRICES["aircon_options"]]
-    body = section("ABOUT", "クリニックの業務用エアコン洗浄。", prose('''
-        <p>待合室や診察室の天井に設置された業務用エアコンは、長時間の運転でフィルターや内部の熱交換器、送風ファン、ドレンパンにほこりやカビが付着していきます。エアコンから出るにおいや、吹き出し口まわりの汚れは、来院される方の印象にも関わります。</p>
-        <p>留福美装では、天井埋込型・天吊り型の業務用エアコンを分解し、高圧洗浄で内部まで洗浄します。作業は診療に影響しない休診日・診療終了後・夜間に行い、洗浄水が院内に飛び散らないよう養生してから作業します。</p>
-        <h3>作業内容</h3>
-        <ul>
-          <li>周辺の養生(床・壁・医療機器など)</li>
-          <li>本体分解・熱交換器の高圧洗浄</li>
-          <li>フィルター・送風ファン・ドレンパンの洗浄</li>
-          <li>組み立て・動作確認・仕上げ拭き</li>
-        </ul>
-'''))
-    body += section("PRICE", "業務用エアコン洗浄の料金。", f'''      <div class="prose">
-        {table(["機種", "料金(税込)", "複数台"], rows)}
-        <h3 id="filter">エアコンフィルター清掃</h3>
-        <p>業務用エアコンのフィルターを取り外して洗浄します。料金:<strong>{PRICES["filter"]}(税込)</strong>。床の定期清掃と同じ日にまとめて行うことができます。</p>
-        <h3>オプション</h3>
-        {table(["内容", "料金(税込)", "備考"], opts)}
-        <p style="font-size:13px;">台数・設置状況(天井の高さ・作業スペース)によって作業時間が変わります。お見積もりは無料です。</p>
-      </div>''', band=True)
-    body += section("WORKS", "業務用エアコン洗浄の施工事例。",
-                    works_grid([WORKS["mito_drain"], WORKS["mito_hex2"], WORKS["mito_hex"], WORKS["azabu_drain"], WORKS["mito_1way"], WORKS["azabu_work"], WORKS["beauty_aircon"], WORKS["office_drain"], WORKS["office_hex"]]))
-    body += section("FAQ", "業務用エアコン洗浄のよくあるご質問。", faq_details(faqs), band=True)
-    body += specialty_area_block("業務用エアコン洗浄")
-    body += related(path)
-    body += cta_banner(p="エアコンの台数・機種・設置場所をお知らせください。床清掃とあわせたご依頼もお気軽にご相談ください。")
-    offers = [{"@type": "Offer", "name": n, "price": p.replace(",", "").replace("円/台", ""), "priceCurrency": "JPY",
-               "description": s} for n, p, s in PRICES["aircon"]]
-    write_page(path,
-               "クリニックの業務用エアコン洗浄・フィルター清掃｜夜間対応｜東京・埼玉 留福美装",
-               "クリニック・医院の業務用エアコン洗浄(天井埋込型33,000円〜/台)とフィルター清掃(3,300円/台)。診療時間外・夜間に対応し、関東で多院展開する美容クリニック様の全院を担当。東京都・埼玉県の医院に対応。",
-               body, crumbs=[("業務用エアコン洗浄・フィルター清掃", None)],
-               graph=[service_node("業務用エアコン洗浄", "天井埋込型・天吊り型業務用エアコンの分解・高圧洗浄", path, "業務用エアコン洗浄", offers=offers),
-                      faq_jsonld(faqs)],
-               hero=sub_hero("AIR CONDITIONER", "クリニックの<br>業務用エアコン洗浄",
-                             "天井埋込型・天吊り型の業務用エアコンを分解して高圧洗浄。診療時間外・夜間に作業し、複数院の一括対応も可能です。",
-                             img="beauty-clinic-aircon-cleaning-01", alt="クリニックの天井埋込型エアコンを分解洗浄する作業風景"),
-               priority="0.8")
+    from aircon_page import build_aircon
+    build_aircon(write_page, sub_hero, service_node, specialty_area_block, related)
 
 
 def price(write_page, sub_hero, service_node):

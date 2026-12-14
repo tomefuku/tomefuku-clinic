@@ -77,7 +77,7 @@ PRICES = {
     # 業務用エアコン洗浄(tomefuku.jp 掲載中の料金)
     "aircon": [
     ],
-    "aircon_from": "27,500",
+    "aircon_from": "33,000",
     "filter": "3,300円/台",
     "aircon_options": [
         ("防カビチタンコーティング", "3,300円/台", "効果は約1年間持続、熱交換器が対象"),

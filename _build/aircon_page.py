@@ -14,7 +14,7 @@ SVG = {
     "ceiling": f'<line x1="10" y1="22" x2="150" y2="22" {_G} opacity=".35"/><path d="M40 22v10M120 22v10" {_G} opacity=".5"/><path d="M20 32h120v34q0 10-10 10H30q-10 0-10-10z" {_G}/><path d="M30 70h100" {_G}/><path d="M30 44h100M30 52h100" {_G} opacity=".45"/>',
     "wall": f'<line x1="22" y1="12" x2="22" y2="98" {_G} opacity=".35"/><path d="M22 34h110q8 0 8 8v22q0 8-8 8H22z" {_G}/><path d="M30 64h100" {_G}/><path d="M40 44h80" {_G} opacity=".45"/><circle cx="124" cy="44" r="2" fill="#1f3d2e"/>',
     "floor": f'<line x1="10" y1="98" x2="150" y2="98" {_G} opacity=".35"/><rect x="55" y="14" width="50" height="84" rx="3" {_G}/><path d="M62 24h36M62 30h36M62 36h36" {_G}/><path d="M62 60h36M62 66h36M62 72h36M62 78h36" {_G} opacity=".45"/>',
-    "duct": f'<rect x="30" y="8" width="100" height="26" {_G} stroke-dasharray="5 4" opacity=".55"/><line x1="10" y1="50" x2="150" y2="50" {_G} opacity=".35"/><path d="M45 34v16M115 34v16" {_G} stroke-dasharray="4 3" opacity=".55"/><rect x="32" y="50" width="34" height="8" {_G}/><rect x="96" y="50" width="34" height="8" {_G}/><path d="M38 54h22M102 54h22" {_G} opacity=".5"/><path d="M49 62v14M44 70l5 6 5-6" {_G} opacity=".5"/>',
+    "other": f'<rect x="30" y="8" width="100" height="26" {_G} stroke-dasharray="5 4" opacity=".55"/><line x1="10" y1="50" x2="150" y2="50" {_G} opacity=".35"/><path d="M45 34v16M115 34v16" {_G} stroke-dasharray="4 3" opacity=".55"/><rect x="32" y="50" width="34" height="8" {_G}/><rect x="96" y="50" width="34" height="8" {_G}/><path d="M38 54h22M102 54h22" {_G} opacity=".5"/><path d="M49 62v14M44 70l5 6 5-6" {_G} opacity=".5"/>',
 }
 
 
@@ -27,8 +27,8 @@ def type_card(i, t):
         ph = f'<img src="@@/assets/img/{t["img"]}.webp" alt="{t["alt"]}" loading="lazy" decoding="async">'
         ph_cls = "ac-type-ph"
     else:
-        ph = (f'<svg viewBox="0 0 160 110" role="img" aria-label="{t["name"]}のイメージ図">{SVG[t["key"]]}</svg>'
-              '<span class="ac-type-ph-note">写真準備中</span>')
+        ph = (f'<svg viewBox="0 0 160 110" role="img" aria-label="{t["name"]}のイメージ図">{SVG[t["key"]]}</svg>' +
+              ('' if t["key"] == "other" else '<span class="ac-type-ph-note">写真準備中</span>'))
         ph_cls = "ac-type-ph is-illust"
     if t["tax_in"]:
         rows = [f'<div class="ac-p main"><dt>参考価格(税込)</dt><dd>{_yen(t["tax_in"])}<small>〜/台</small></dd></div>']
@@ -61,6 +61,7 @@ def build_aircon(write_page, sub_hero, service_node, specialty_area_block, relat
     faqs = [
         ("診療時間中に作業することはありますか？", "原則として、休診日・診療終了後・夜間に作業します。関東で多院展開する美容クリニック様でも、診療時間外に作業しています。"),
         ("エアコンの機種が分からないのですが。", "設置されているエアコンの写真(吹出口の向きが分かるもの)をお送りいただければ、こちらで機種を確認してお見積もりします。メーカーや型番が分からなくても問題ありません。"),
+        ("お掃除機能付きや自動昇降パネル付きのエアコンも洗浄できますか？", "対応しています。部品が多く分解に時間がかかるため、通常の料金とは別料金になります。機種を確認してお見積もりします。"),
         ("料金が「お見積もり」になっている機種は対応していますか？", "ご相談いただけます。機種や設置状況によって作業内容が変わるため、現在は個別にお見積もりでご案内しています。"),
         ("何台からお願いできますか？", "1台からお受けしています。2台目以降は1台あたりの料金を抑えてご案内しています(天井カセット形4方向・天井吊形)。"),
         ("複数の院をまとめて依頼できますか？", "できます。関東の複数院を、窓口ひとつでまとめてご依頼いただけます。院ごとの日程調整や作業報告もこちらで行います。"),
@@ -82,7 +83,7 @@ def build_aircon(write_page, sub_hero, service_node, specialty_area_block, relat
       </div>
       <h3 class="ac-sum-h">料金一覧(1台あたり)</h3>
       {table(["機種", "参考価格(税込)", "参考価格(税抜)", "2台目以降(税込)"], sum_rows)}
-      <p class="ac-fine">※ 表示は参考価格です。台数・設置状況(天井の高さ・作業スペース・汚れの程度)により変わる場合があり、正式な金額は現地調査またはお写真の確認後にお見積もりでご案内します。<br>※「お見積もり」の機種も対応をご相談いただけます。</p>
+      <p class="ac-fine">※ 表示は参考価格です。台数・設置状況(天井の高さ・作業スペース・汚れの程度)により変わる場合があり、正式な金額は現地調査またはお写真の確認後にお見積もりでご案内します。<br>※ お掃除機能付き・自動昇降パネル付きなどの機種は別料金になります。<br>※「お見積もり」の機種も対応をご相談いただけます。</p>
 {cta_btn}''',
                    desc="クリニックに多い業務用エアコンの機種ごとに、写真・特徴・参考価格をまとめました。吹出口の向きと設置のしかたで、おおよその機種が分かります。",
                    sid="price")
@@ -93,6 +94,7 @@ def build_aircon(write_page, sub_hero, service_node, specialty_area_block, relat
     opt_rows += [
         ("複数台施工", "2台目以降の料金を適用", "天井カセット形4方向・天井吊形。その他の機種はお見積もり"),
         ("夜間・休日の施工", "ご相談ください", "診療時間外の作業が基本です。条件はお見積もり時にご案内します"),
+        ("お掃除機能付き・自動昇降パネル付き", "別料金(お見積もり)", "部品が多く分解に時間がかかるため、通常料金とは別にご案内します"),
         ("高所作業", "お見積もり", "吹き抜け・高天井など脚立で届かない場合"),
         ("特殊な設置環境", "お見積もり", "点検口が狭い・天井裏作業・機器が密集している場合など"),
     ]

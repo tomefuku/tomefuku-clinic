@@ -28,7 +28,7 @@ def type_card(i, t):
         ph_cls = "ac-type-ph"
     else:
         ph = (f'<svg viewBox="0 0 160 110" role="img" aria-label="{t["name"]}のイメージ図">{SVG[t["key"]]}</svg>'
-              '<span class="ac-type-ph-note">実際の写真は準備中です</span>')
+              '<span class="ac-type-ph-note">写真準備中</span>')
         ph_cls = "ac-type-ph is-illust"
     if t["tax_in"]:
         rows = [f'<div class="ac-p main"><dt>参考価格(税込)</dt><dd>{_yen(t["tax_in"])}<small>〜/台</small></dd></div>']
@@ -137,7 +137,7 @@ def build_aircon(write_page, sub_hero, service_node, specialty_area_block, relat
     body += section("WORKS", "業務用エアコン洗浄の施工事例。",
                     works_grid([WORKS[k] for k in ["mito_drain", "mito_hex2", "mito_hex", "azabu_drain", "mito_1way",
                                                    "azabu_work", "beauty_aircon", "office_drain", "office_hex"]]),
-                    desc="実際に作業したクリニックの、洗浄前・洗浄後の写真です。")
+                    desc="実際に作業したクリニックの作業風景と、洗浄前・洗浄後の写真です。")
     body += flow_section(band=True, cta=False)
     body += section("FAQ", "業務用エアコン洗浄のよくあるご質問。", faq_details(faqs))
     body += specialty_area_block("業務用エアコン洗浄")

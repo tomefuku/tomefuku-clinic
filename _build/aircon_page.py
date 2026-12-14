@@ -31,10 +31,13 @@ def type_card(i, t):
               ('' if t["key"] == "other" else '<span class="ac-type-ph-note">写真準備中</span>'))
         ph_cls = "ac-type-ph is-illust"
     if t["tax_in"]:
-        rows = [f'<div class="ac-p main"><dt>参考価格(税込)</dt><dd>{_yen(t["tax_in"])}<small>〜/台</small></dd></div>']
-        rows.append(f'<div class="ac-p"><dt>参考価格(税抜)</dt><dd>{_yen(t["tax_ex"]) + "<small>〜/台</small>" if t["tax_ex"] else '<span class="ac-ask">お問い合わせください</span>'}</dd></div>')
-        if t["multi"]:
-            rows.append(f'<div class="ac-p"><dt>2台目以降(税込)</dt><dd>{_yen(t["multi"])}<small>〜/台</small></dd></div>')
+        def row(label, tin, tex, main=False):
+            sub = f'<span class="ac-ex">税抜 {tex}円</span>' if tex else ""
+            return (f'<div class="ac-p{" main" if main else ""}"><dt>{label}</dt>'
+                    f'<dd>{_yen(tin)}<small>〜/台(税込)</small>{sub}</dd></div>')
+        rows = [row("通常タイプ", t["tax_in"], t["tax_ex"], True)]
+        if t["clean_in"]:
+            rows.append(row("お掃除機能付き", t["clean_in"], t["clean_ex"], True))
         price = '<div class="ac-type-price"><dl>' + "".join(rows) + '</dl></div>'
     else:
         price = ('<div class="ac-type-price is-tbd"><dl><div class="ac-p main"><dt>参考価格(税込・税抜)</dt>'
@@ -61,9 +64,9 @@ def build_aircon(write_page, sub_hero, service_node, specialty_area_block, relat
     faqs = [
         ("診療時間中に作業することはありますか？", "原則として、休診日・診療終了後・夜間に作業します。関東で多院展開する美容クリニック様でも、診療時間外に作業しています。"),
         ("エアコンの機種が分からないのですが。", "設置されているエアコンの写真(吹出口の向きが分かるもの)をお送りいただければ、こちらで機種を確認してお見積もりします。メーカーや型番が分からなくても問題ありません。"),
-        ("お掃除機能付きや自動昇降パネル付きのエアコンも洗浄できますか？", "対応しています。部品が多く分解に時間がかかるため、通常の料金とは別料金になります。機種を確認してお見積もりします。"),
+        ("お掃除機能付きや自動昇降パネル付きのエアコンも洗浄できますか？", "対応しています。お掃除機能付きは部品が多く分解に時間がかかるため、通常タイプとは別の料金です(機種別料金をご覧ください)。自動昇降パネル付きなどは機種を確認してお見積もりします。"),
         ("料金が「お見積もり」になっている機種は対応していますか？", "ご相談いただけます。機種や設置状況によって作業内容が変わるため、現在は個別にお見積もりでご案内しています。"),
-        ("何台からお願いできますか？", "1台からお受けしています。2台目以降は1台あたりの料金を抑えてご案内しています(天井カセット型4方向・天井吊り型)。"),
+        ("何台からお願いできますか？", "1台からお受けしています。台数が多い場合や複数院のご依頼は、作業条件をうかがったうえでご相談させてください。"),
         ("複数の院をまとめて依頼できますか？", "できます。関東の複数院を、窓口ひとつでまとめてご依頼いただけます。院ごとの日程調整や作業報告もこちらで行います。"),
         ("エアコン洗浄は、どのくらいの頻度で行うのがよいですか？", "使用状況や設置場所によって異なります。待合室など長時間運転するエアコンは汚れがたまりやすいため、作業時に内部の状態を見て、次回の目安をお伝えします。"),
         ("作業中、院内が汚れることはありませんか？", "床・壁・医療機器・什器などを養生してから作業します。作業後は周辺を清掃してお引き渡しします。"),
@@ -71,10 +74,12 @@ def build_aircon(write_page, sub_hero, service_node, specialty_area_block, relat
     cards = "\n".join(type_card(i, t) for i, t in enumerate(AIRCON_TYPES, 1))
     sum_rows = []
     for t in AIRCON_TYPES:
+        def yen2(tin, tex):
+            if not tin:
+                return "お見積もり"
+            return f'{tin}円〜<br><small>(税抜 {tex}円)</small>' if tex else f'{tin}円〜'
         sum_rows.append((f'<a href="#type-{t["key"]}">{t["name"]}</a>',
-                         f'{t["tax_in"]}円〜' if t["tax_in"] else "お見積もり",
-                         f'{t["tax_ex"]}円〜' if t["tax_ex"] else ("お問い合わせ" if t["tax_in"] else "お見積もり"),
-                         f'{t["multi"]}円〜' if t["multi"] else "—"))
+                         yen2(t["tax_in"], t["tax_ex"]), yen2(t["clean_in"], t["clean_ex"])))
     cta_btn = f'      <div class="menu-cta"><a class="btn" href="@@/contact/">{CTA_LABEL}</a></div>'
 
     # 1. 機種別料金
@@ -82,8 +87,8 @@ def build_aircon(write_page, sub_hero, service_node, specialty_area_block, relat
 {cards}
       </div>
       <h3 class="ac-sum-h">料金一覧(1台あたり)</h3>
-      {table(["機種", "参考価格(税込)", "参考価格(税抜)", "2台目以降(税込)"], sum_rows)}
-      <p class="ac-fine">※ 表示は参考価格です。台数・設置状況(天井の高さ・作業スペース・汚れの程度)により変わる場合があり、正式な金額は現地調査またはお写真の確認後にお見積もりでご案内します。<br>※ お掃除機能付き・自動昇降パネル付きなどの機種は別料金になります。<br>※「お見積もり」の機種も対応をご相談いただけます。</p>
+      {table(["機種", "通常タイプ(税込)", "お掃除機能付き(税込)"], sum_rows)}
+      <p class="ac-fine">※ 表示は参考価格です。台数・設置状況(天井の高さ・作業スペース・汚れの程度)により変わる場合があり、正式な金額は現地調査またはお写真の確認後にお見積もりでご案内します。<br>※ 自動昇降パネル付きなどの機種は別料金(お見積もり)になります。<br>※ 複数台・複数院のご依頼は、台数や作業条件をうかがったうえで現地でご相談させてください。<br>※「お見積もり」の機種も対応をご相談いただけます。</p>
 {cta_btn}''',
                    desc="クリニックに多い業務用エアコンの機種ごとに、写真・特徴・参考価格をまとめました。吹出口の向きと設置のしかたで、おおよその機種が分かります。",
                    sid="price")
@@ -92,9 +97,8 @@ def build_aircon(write_page, sub_hero, service_node, specialty_area_block, relat
     opt_rows = [("エアコンフィルター清掃のみ", PRICES["filter"], "分解洗浄なし・フィルターの取り外し洗浄")]
     opt_rows += [(n, p, s or "—") for n, p, s in PRICES["aircon_options"]]
     opt_rows += [
-        ("複数台施工", "2台目以降の料金を適用", "天井カセット型4方向・天井吊り型。その他の機種はお見積もり"),
         ("夜間・休日の施工", "ご相談ください", "診療時間外の作業が基本です。条件はお見積もり時にご案内します"),
-        ("お掃除機能付き・自動昇降パネル付き", "別料金(お見積もり)", "部品が多く分解に時間がかかるため、通常料金とは別にご案内します"),
+        ("自動昇降パネル付きなど", "別料金(お見積もり)", "お掃除機能付きの料金は機種別料金をご覧ください"),
         ("高所作業", "お見積もり", "吹き抜け・高天井など脚立で届かない場合"),
         ("特殊な設置環境", "お見積もり", "点検口が狭い・天井裏作業・機器が密集している場合など"),
     ]
@@ -154,9 +158,13 @@ def build_aircon(write_page, sub_hero, service_node, specialty_area_block, relat
             offers.append({"@type": "Offer", "name": f'{t["name"]} 分解洗浄(1台)',
                            "priceSpecification": {"@type": "UnitPriceSpecification", "price": t["tax_in"].replace(",", ""),
                                                   "priceCurrency": "JPY", "valueAddedTaxIncluded": True, "unitText": "台"}})
+        if t["clean_in"]:
+            offers.append({"@type": "Offer", "name": f'{t["name"]} お掃除機能付き 分解洗浄(1台)',
+                           "priceSpecification": {"@type": "UnitPriceSpecification", "price": t["clean_in"].replace(",", ""),
+                                                  "priceCurrency": "JPY", "valueAddedTaxIncluded": True, "unitText": "台"}})
     write_page(path,
                "クリニックのエアコン洗浄 料金｜業務用エアコン分解洗浄を機種別に掲載｜東京・埼玉 留福美装",
-               "美容クリニック・歯科医院・医院の業務用エアコン洗浄。天井カセット型4方向33,000円〜/台(税込)など、機種別の写真と参考価格を掲載。診療時間外・夜間に作業し、1台から複数院の一括対応まで。東京都・埼玉県。",
+               "美容クリニック・歯科医院・医院の業務用エアコン洗浄。天井カセット型4方向33,000円〜・1方向27,500円〜/台(税込)など、機種別の写真と参考価格を掲載。診療時間外・夜間に作業し、1台から複数院の一括対応まで。東京都・埼玉県。",
                body, crumbs=[("業務用エアコン洗浄(機種別料金)", None)],
                graph=[service_node("クリニックの業務用エアコン分解洗浄", "美容クリニック・歯科医院・医院の業務用エアコン(天井カセット型・天井吊り型など)の分解洗浄", path, "業務用エアコン洗浄", offers=offers),
                       faq_jsonld(faqs)],

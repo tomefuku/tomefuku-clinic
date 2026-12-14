@@ -842,3 +842,6 @@ footer{padding:44px 0 34px;border-top:1px solid var(--line);}
 }
 /* 小さい「ッ」等のすき間を詰める(カセット等の見た目対策) */
 .ac-type-body h3,.ac-steps h3,.ac-sum-h{font-feature-settings:"palt" 1;letter-spacing:.02em;}
+
+.ac-p dd .ac-ex{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:11.5px;color:var(--ink-soft);margin-top:2px;}
+.ac-p dt{font-weight:700;color:var(--green-deep);}

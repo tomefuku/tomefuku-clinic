@@ -840,3 +840,5 @@ footer{padding:44px 0 34px;border-top:1px solid var(--line);}
   .ac-type{padding:18px;}
   .ac-type-body h3{font-size:18px;}
 }
+/* 小さい「ッ」等のすき間を詰める(カセット等の見た目対策) */
+.ac-type-body h3,.ac-steps h3,.ac-sum-h{font-feature-settings:"palt" 1;letter-spacing:.02em;}

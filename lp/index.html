@@ -350,6 +350,8 @@ h2{font-size:clamp(26px,4.2vw,40px)}
 .pr .ac dl{margin:auto 0 0;display:grid;grid-template-columns:auto auto;gap:4px 10px;font-size:13px;color:var(--soft);align-items:baseline}
 .pr .ac dd{margin:0;text-align:right;color:var(--ink);font-family:var(--en);font-size:22px;font-style:normal}
 .pr .ac dd small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;color:var(--soft);margin-left:2px}
+.pr .ac dd s.was{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;color:var(--soft)}
+.pr .ac dd .wb{display:inline-block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;font-weight:700;background:#a33b2b;color:#fff;padding:1px 6px;margin-right:6px;vertical-align:4px;letter-spacing:.04em}
 .pr .ac dd.na{font-size:14px;color:var(--soft);font-family:inherit}
 .pr h3.sub{font-size:20px;margin:clamp(48px,6vw,72px) 0 18px}
 .pr table{width:100%;border-collapse:collapse;background:var(--white);font-size:15px}
@@ -358,6 +360,8 @@ h2{font-size:clamp(26px,4.2vw,40px)}
 .pr .vd{margin:20px 0 0;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border:1px solid var(--gold);padding:10px 18px;font-family:var(--min);font-size:18px;color:var(--green);font-weight:600}.pr .vd span{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;color:var(--soft);font-weight:400}
 .pr .notes{margin-top:24px;font-size:13px;color:var(--soft);padding-left:1.2em}
 @media(max-width:900px){.pr .ac{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pr .ac dl{grid-template-columns:1fr;gap:0}.pr .ac dt{margin-top:8px}.pr .ac dd{text-align:left}.pr .ac h3{font-size:15px}}
+.pr .ac dd small,.pr .ac dd .wb{white-space:nowrap}
 @media(max-width:480px){.pr td{padding:14px 12px}}
 </style>
 <section class="sec pr" id="price">
@@ -373,6 +377,7 @@ h2{font-size:clamp(26px,4.2vw,40px)}
     <table class="rv"><tbody id="otherPrice"></tbody></table>
     <ul class="notes">
       <li>表示価格はすべて税抜です（別途消費税）。</li>
+      <li>WEB限定価格は、このページからお問い合わせいただいた場合に適用します。</li>
       <li>建物の状態・汚れ具合・作業時間帯により変動する場合があります。追加料金が発生する場合は、必ず作業前にご案内します。</li>
       <li>遠方の場合は、別途出張費をいただくことがあります。</li>
     </ul>
@@ -612,7 +617,7 @@ const track = (name, sendTo, params={}) => {
 
 /* ===== 料金（未確定の項目は price を null にすると「お見積もり」表示） ===== */
 const AC = [
-  {name:'天井カセット 4方向', img:'aircon-type-cassette-4way', std:30000, auto:40000},
+  {name:'天井カセット 4方向', img:'aircon-type-cassette-4way', std:30000, web:25000, auto:40000},
   {name:'天井カセット 2方向', img:'aircon-type-cassette-2way', std:30000, auto:40000},
   {name:'天井カセット 1方向', img:'aircon-type-cassette-1way', std:25000, auto:33000},
   {name:'天井吊り型', img:'aircon-type-ceiling-suspended', std:36000, auto:null}
@@ -626,7 +631,7 @@ const OTHER = [
   ['クリニック定期清掃（週1回・毎月・隔月・年4回）', null, '']
 ];
 const yen = n => n.toLocaleString('ja-JP');
-document.getElementById('acPrice').innerHTML = AC.map(a => `<div><img src="img/${a.img}.webp" alt="" loading="lazy"><h3>${a.name}</h3><dl><dt>標準</dt><dd>${yen(a.std)}<small>円／台</small></dd><dt>お掃除機能付き</dt>${a.auto ? `<dd>${yen(a.auto)}<small>円／台</small></dd>` : '<dd class="na">お見積もり</dd>'}</dl></div>`).join('');
+document.getElementById('acPrice').innerHTML = AC.map(a => `<div><img src="img/${a.img}.webp" alt="" loading="lazy"><h3>${a.name}</h3><dl><dt>標準</dt>${a.web ? `<dd><s class="was">${yen(a.std)}円</s><span class="wb">WEB限定</span>${yen(a.web)}<small>円／台</small></dd>` : `<dd>${yen(a.std)}<small>円／台</small></dd>`}<dt>お掃除機能付き</dt>${a.auto ? `<dd>${yen(a.auto)}<small>円／台</small></dd>` : '<dd class="na">お見積もり</dd>'}</dl></div>`).join('');
 document.getElementById('otherPrice').innerHTML = OTHER.map(([n,p,u]) => `<tr><td>${n}</td><td>${p ? yen(p) + '<small style="font-weight:400;font-size:12px;color:var(--soft)"> ' + u + '</small>' : 'お見積もり'}</td></tr>`).join('');
 
 /* ===== 施工事例（写真を追加するときはここに1件ずつ足す） ===== */

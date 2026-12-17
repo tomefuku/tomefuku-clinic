@@ -5,8 +5,8 @@
  * - 問い合わせた方へ、チャットの回答内容の控えを自動送信
  *
  * 設置手順
- * 1. Googleドライブで新しいスプレッドシートを作成 →「拡張機能」→「Apps Script」
- * 2. このコードを貼り付けて保存
+ * 1. script.google.com で「新しいプロジェクト」を作成（スプレッドシートの「拡張機能」→「Apps Script」からでも可）
+ * 2. このコードを貼り付けて保存（保存先のスプレッドシートは初回に自動で作成されます）
  * 3. 「デプロイ」→「新しいデプロイ」→ 種類「ウェブアプリ」
  *    実行するユーザー: 自分 ／ アクセスできるユーザー: 全員
  * 4. 表示されたURL（https://script.google.com/macros/s/…/exec）を
@@ -54,7 +54,7 @@ function doPost(e) {
   cache.put(key, '1', 60);
 
   // スプレッドシートへ保存（数式として解釈されないよう先頭記号を無害化）
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = getBook();
   const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
   if (sh.getLastRow() === 0) sh.appendRow(FIELDS.map(f => f[0]));
   sh.appendRow(FIELDS.map(([, k]) => (/^[=+\-@]/.test(d[k]) ? "'" + d[k] : d[k])));
@@ -139,6 +139,18 @@ function doPost(e) {
     });
   }
   return out('ok');
+}
+
+/** 保存先のスプレッドシート：初回に自動で作成し、以後は同じものに保存 */
+function getBook() {
+  const active = SpreadsheetApp.getActiveSpreadsheet && SpreadsheetApp.getActiveSpreadsheet();
+  if (active) return active;
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('BOOK_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  const book = SpreadsheetApp.create('LP問い合わせ（自動保存）');
+  props.setProperty('BOOK_ID', book.getId());
+  return book;
 }
 
 function row(label, value) { return `${label}：${value}`; }

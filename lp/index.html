@@ -725,7 +725,17 @@ async function submit(e){
   let ok = true;
   try {
     if (CONFIG.endpoint){
-      await fetch(CONFIG.endpoint, {method:'POST', mode:'no-cors', body:new URLSearchParams(data)});
+      // iPhoneのSafariでも確実に届くよう、見えないフォームで送信する
+      await new Promise(res => {
+        const name = 'tfSend' + Date.now();
+        const ifr = document.createElement('iframe'); ifr.name = name; ifr.hidden = true; document.body.appendChild(ifr);
+        const fm = document.createElement('form'); fm.method = 'POST'; fm.action = CONFIG.endpoint; fm.target = name; fm.hidden = true;
+        Object.entries(data).forEach(([k, val]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = val == null ? '' : val; fm.appendChild(i); });
+        document.body.appendChild(fm);
+        let done = false; const fin = () => { if (!done){ done = true; res(); } };
+        ifr.addEventListener('load', fin); setTimeout(fin, 2500);
+        fm.submit();
+      });
     } else {
       const e = CONFIG.gformEntry, body = new URLSearchParams();
       const lines = [['経路','クリニックLP（チャット）'],['会社名・クリニック名',data.company],['ご希望のサービス',data.service],['店舗数',data.clinics],['エアコン台数',data.units],['清掃規模',data.scale],['現在の状況',data.status],['希望時期',data.timing],['その他ご相談内容',data.message||'（未記入）'],['広告パラメータ',data.utm||'（なし）']];

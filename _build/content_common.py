@@ -47,6 +47,20 @@ WORKS = {
         "office-aircon-heat-exchanger-before", "office-aircon-heat-exchanger-after",
         "クリニック 業務用エアコン洗浄 熱交換器 施工前(眼科様)", "クリニック 業務用エアコン洗浄 熱交換器 施工後(眼科様)",
         "某眼科様(さいたま市浦和区)｜業務用エアコン洗浄(熱交換器)"),
+    "kasukabe_floor": ba_card(
+        "床清掃", "床洗浄",
+        "kasukabe-clinic-floor-cleaning-before", "kasukabe-clinic-floor-cleaning-after",
+        "クリニック 床清掃 施工前 埼玉県春日部市 某クリニック様", "クリニック 床清掃 施工後 埼玉県春日部市 某クリニック様",
+        "某クリニック様(埼玉県春日部市)｜床清掃",
+        desc="床に残っていた黒ずみや輪じみを洗浄しました。",
+        link=("@@/area/kasukabe/", "春日部市のクリニック清掃について →")),
+    "kasukabe_floor2": ba_card(
+        "床清掃", "床洗浄",
+        "kasukabe-clinic-floor-cleaning-02-before", "kasukabe-clinic-floor-cleaning-02-after",
+        "クリニック 床清掃 ロッカー前 施工前 埼玉県春日部市 某クリニック様", "クリニック 床清掃 ロッカー前 施工後 埼玉県春日部市 某クリニック様",
+        "某クリニック様(埼玉県春日部市)｜床清掃",
+        desc="ロッカー前の床にたまった黒ずみを洗浄しました。",
+        link=("@@/floor-wax/", "クリニックの床清掃について →")),
     "kawaguchi_floor2": ba_card(
         "待合室の床清掃", "床洗浄",
         "kawaguchi-neurosurgery-waiting-room-floor-02-before", "kawaguchi-neurosurgery-waiting-room-floor-02-after",
@@ -99,7 +113,7 @@ WORKS = {
         link=("@@/aircon/", "業務用エアコン洗浄の詳細・料金を見る →")),
 }
 
-WORKS_ORDER = ["mito_drain", "mito_hex2", "mito_hex", "beauty_floor", "kawaguchi_floor2", "mito_carpet", "kawaguchi_floor", "beauty_carpet", "azabu_drain", "azabu_work", "mito_1way", "beauty_aircon", "office_drain", "office_hex"]
+WORKS_ORDER = ["mito_drain", "mito_hex2", "mito_hex", "beauty_floor", "kasukabe_floor", "kasukabe_floor2", "kawaguchi_floor2", "mito_carpet", "kawaguchi_floor", "beauty_carpet", "azabu_drain", "azabu_work", "mito_1way", "beauty_aircon", "office_drain", "office_hex"]
 WORKS_TABS = ["すべて", "床洗浄", "カーペット", "エアコン"]
 
 # ---------------------------------------------------------------------------

@@ -112,6 +112,7 @@ AREAS = [
             ("clock", "訪問回数を抑える段取り", "現地確認・お見積もり・初回作業の日程をまとめてご相談いただけます。"),
             ("pin", "入口・風除室の汚れ", "車で来院する患者さんが多い医院の入口まわりを重点的に洗浄します。"),
         ],
+        "works": ["kasukabe_floor", "kasukabe_floor2"],
         "neighbors": ["koshigaya", "saitama", "ageo"],
     },
     {

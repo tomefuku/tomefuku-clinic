@@ -67,7 +67,7 @@ def floor_wax(write_page, sub_hero, service_node):
         {table(["内容", "料金(税込)"], rows + [("カーペット洗浄(1㎡あたり)", PRICES["carpet"])], wide=True)}
         <p style="font-size:13px;">上記は1㎡あたりの目安です。床材・汚れの状態・家具の量・作業時間帯によって金額が変わるため、現地確認(無料)のうえで正式なお見積もりをお出しします。定期契約の場合は<a href="@@/teiki/">月額プラン</a>でのご提案も可能です。料金の考え方は<a href="@@/price/">料金ページ</a>をご覧ください。</p>
       </div>''', band=True)
-    body += section("WORKS", "床洗浄の施工事例。", works_grid([WORKS["beauty_floor"], WORKS["kawaguchi_floor2"], WORKS["kawaguchi_floor"]]))
+    body += section("WORKS", "床洗浄の施工事例。", works_grid([WORKS["beauty_floor"], WORKS["kasukabe_floor"], WORKS["kasukabe_floor2"], WORKS["kawaguchi_floor2"], WORKS["kawaguchi_floor"]]))
     body += section("FAQ", "床洗浄・ワックスのよくあるご質問。", faq_details(faqs), band=True)
     body += specialty_area_block("床洗浄・ワックス")
     body += related(path)

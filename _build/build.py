@@ -276,6 +276,7 @@ def write_page(path, title, desc, body, crumbs=None, graph=None, is_top=False, o
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="ZlS8YaObvydJh9Ln7Ih6RPnGNBOvRDf-IdQCBtP_PRw">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="index,follow,max-image-preview:large">
